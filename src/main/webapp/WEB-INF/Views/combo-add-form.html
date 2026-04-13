@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Thêm Siêu Combo - YumYum Corner</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 30px; }
+    .form-group { margin-bottom: 15px; }
+    label { font-weight: bold; display: block; margin-bottom: 5px;}
+    .error { color: red; font-weight: bold; margin-bottom: 15px;}
+    .success { color: green; font-weight: bold; margin-bottom: 15px;}
+    .checkbox-group { display: flex; flex-direction: column; gap: 5px; }
+    .checkbox-item { display: flex; align-items: center; gap: 8px;}
+    .checkbox-item label { font-weight: normal; margin: 0;}
+  </style>
+</head>
+<body>
+
+<h2>Tạo Siêu Combo Mới</h2>
+
+<div th:if="${error != null}" class="error" th:text="${error}"></div>
+<div th:if="${message != null}" class="success" th:text="${message}"></div>
+
+<form action="/merchant/combo/add" method="POST" enctype="multipart/form-data">
+
+  <div class="form-group">
+    <label>Tên Siêu Combo:</label>
+    <input type="text" name="name" required />
+  </div>
+
+  <div class="form-group">
+    <label>Giá bán (VNĐ):</label>
+    <input type="number" name="price" min="0" required />
+  </div>
+
+  <div class="form-group">
+    <label>Chọn các món ăn (Bắt buộc chọn ít nhất 2 món):</label>
+    <div class="checkbox-group">
+      <div class="checkbox-item" th:each="item : ${availableItems}">
+        <input type="checkbox" name="itemList" th:value="${item}" th:id="${item}" />
+        <label th:for="${item}" th:text="${item}"></label>
+      </div>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label>Tải lên Banner (Tối đa 10MB):</label>
+    <input type="file" name="banner" accept="image/*" required />
+  </div>
+
+  <button type="submit">Lưu Siêu Combo</button>
+</form>
+
+</body>
+</html>
